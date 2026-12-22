@@ -26,6 +26,7 @@ import com.ddf.boot.common.api.model.common.response.PageResult;
 import com.ddf.boot.common.core.encode.BCryptPasswordEncoder;
 import com.ddf.boot.common.core.util.BeanCopierUtils;
 import com.ddf.boot.common.core.util.PageUtil;
+import com.ddf.boot.common.data.mysql.util.PageHelperUtil;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -89,7 +90,7 @@ public class SysUserApplicationService {
     }
 
     public PageResult<SysUserRes> list(SysUserListRequest request) {
-        final PageResult<SysUserRes> result = PageUtil.startPage(
+        final PageResult<SysUserRes> result = PageHelperUtil.startPage(
                 request,
                 () -> sysUserMapper.listAll(request),
                 list -> BeanCopierUtils.copy(list, SysUserRes.class));

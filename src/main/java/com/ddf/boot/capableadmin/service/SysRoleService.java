@@ -19,6 +19,7 @@ import com.ddf.boot.common.api.model.common.response.PageResult;
 import com.ddf.boot.common.core.util.BeanCopierUtils;
 import com.ddf.boot.common.core.util.PageUtil;
 import com.ddf.boot.common.core.util.PreconditionUtil;
+import com.ddf.boot.common.data.mysql.util.PageHelperUtil;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -158,7 +159,7 @@ public class SysRoleService {
 	 * @return
 	 */
 	public PageResult<SysRoleRes> list(SysRoleListRequest request) {
-		final PageResult<SysRoleRes> result = PageUtil.startPage(request, () -> sysRoleMapper.listAll(request), (list) -> BeanCopierUtils.copy(list, SysRoleRes.class));
+		final PageResult<SysRoleRes> result = PageHelperUtil.startPage(request, () -> sysRoleMapper.listAll(request), (list) -> BeanCopierUtils.copy(list, SysRoleRes.class));
 		final List<SysRoleRes> content = result.getContent();
 		final boolean hasAdmin = content
 				.stream()

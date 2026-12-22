@@ -12,6 +12,7 @@ import com.ddf.boot.common.api.util.DateUtils;
 import com.ddf.boot.common.core.util.BeanCopierUtils;
 import com.ddf.boot.common.core.util.PageUtil;
 import com.ddf.boot.common.core.util.PreconditionUtil;
+import com.ddf.boot.common.data.mysql.util.PageHelperUtil;
 import java.util.Objects;
 import java.util.Set;
 import lombok.RequiredArgsConstructor;
@@ -41,7 +42,7 @@ public class SysJobService {
      * @return
      */
     public PageResult<SysJobRes> query(SysJobQuery query) {
-        return PageUtil.startPage(
+        return PageHelperUtil.startPage(
                 query, () -> sysJobMapper.query(query), (list) -> BeanCopierUtils.copy(list, SysJobRes.class));
     }
 

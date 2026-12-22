@@ -6,6 +6,7 @@ import com.ddf.boot.capableadmin.model.response.sys.SysLogResponse;
 import com.ddf.boot.common.api.model.common.response.PageResult;
 import com.ddf.boot.common.core.util.BeanCopierUtils;
 import com.ddf.boot.common.core.util.PageUtil;
+import com.ddf.boot.common.data.mysql.util.PageHelperUtil;
 import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -27,7 +28,7 @@ public class SysLogApplicationService {
      * @return 分页结果
      */
     public PageResult<SysLogResponse> list(SysLogListRequest request) {
-        return PageUtil.startPage(
+        return PageHelperUtil.startPage(
                 request,
                 () -> sysLogExtMapper.listByCondition(request),
                 list -> BeanCopierUtils.copy(list, SysLogResponse.class)

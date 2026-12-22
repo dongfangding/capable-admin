@@ -15,6 +15,7 @@ import com.ddf.boot.capableadmin.model.response.sys.SysDictResponse;
 import com.ddf.boot.common.api.model.common.response.PageResult;
 import com.ddf.boot.common.core.util.BeanCopierUtils;
 import com.ddf.boot.common.core.util.PageUtil;
+import com.ddf.boot.common.data.mysql.util.PageHelperUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -38,7 +39,7 @@ public class SysDictApplicationService {
      * @return 分页结果
      */
     public PageResult<SysDictResponse> listDict(SysDictListRequest request) {
-        return PageUtil.startPage(
+        return PageHelperUtil.startPage(
                 request,
                 () -> sysDictExtMapper.listByCondition(request),
                 list -> BeanCopierUtils.copy(list, SysDictResponse.class)
@@ -78,7 +79,7 @@ public class SysDictApplicationService {
      * @return 分页结果
      */
     public PageResult<SysDictDetailResponse> listDictDetail(SysDictDetailListRequest request) {
-        return PageUtil.startPage(
+        return PageHelperUtil.startPage(
                 request,
                 () -> sysDictDetailExtMapper.listByCondition(request),
                 list -> BeanCopierUtils.copy(list, SysDictDetailResponse.class)
