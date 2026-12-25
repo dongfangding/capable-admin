@@ -7,7 +7,7 @@ import com.ddf.boot.capableadmin.model.entity.SysLog;
  *
  * @author Snowball
  * @version 1.0
- * @since 2026/03/12 18:41
+ * @since 2026/12/25 19:07
  */
 public interface SysLogMapper {
     int deleteByPrimaryKey(Long logId);

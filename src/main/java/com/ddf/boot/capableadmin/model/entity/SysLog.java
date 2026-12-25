@@ -7,7 +7,7 @@ import lombok.Data;
 *
 * @author Snowball
 * @version 1.0
-* @since 2026/03/12 18:41
+* @since 2026/12/25 19:07
 */
 
 
@@ -75,4 +75,14 @@ public class SysLog {
      * 创建时间
      */
     private Long createTime;
+
+    /**
+     * 创建月份
+     */
+    private Integer month;
+
+    /**
+     * 创建天
+     */
+    private Integer day;
 }

@@ -1,0 +1,94 @@
+# 启用 ShardingSphere 数据源代理
+enabled: true
+mode:
+  # ShardingSphere 5.x 推荐使用 Standalone（5.5+ 已移除 Memory 模式）
+  type: Standalone
+props:
+  # 测试环境开启真实 SQL 与路由日志（注意是 sql-show 不是 sql.show），方便核对分片是否命中
+  sql-show: true
+datasource:
+  # 显式声明逻辑数据源名称，避免子属性被误识别为数据源
+  names: master
+  master:
+    # 指定数据源实现为 Druid 连接池
+    type: com.alibaba.druid.pool.DruidDataSource
+    # MySQL 8.x JDBC 驱动类
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 数据库连接 URL
+    # useUnicode=true&characterEncoding=utf8: 使用 UTF-8 编码，避免中文乱码
+    # useSSL=false: 关闭 SSL 加密（内网连接常用，降低握手开销）
+    # allowPublicKeyRetrieval=true: 允许 MySQL 8 caching_sha2_password 认证时获取公钥
+    # serverTimezone=Asia/Shanghai: 指定东八区时区，避免时间偏差 8 小时
+    # zeroDateTimeBehavior=convertToNull: 零值时间（0000-00-00 00:00:00）转为 null，防止报错
+    url: jdbc:mysql://${mysql_host}:3306/${mysql_db}?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&zeroDateTimeBehavior=convertToNull
+    username: ${mysql_user}
+    password: ${mysql_password}
+    # 测试环境连接数适当调小，节省测试数据库资源
+    initial-size: 2
+    # 同步初始化，确保启动阶段立刻暴露 DB 连接故障
+    asyncInit: false
+    # 最大活跃连接数
+    max-active: 30
+    # 最小空闲连接数
+    min-idle: 2
+    # 开启连接保活，防止空闲连接被防火墙/云数据库静默断开
+    keep-alive: true
+    # 获取连接最大等待时间（毫秒）
+    max-wait: 10000
+    # 使用非公平锁，提升高并发吞吐量
+    use-unfair-lock: true
+    # 后台保活/回收线程执行间隔（59 秒）
+    time-between-eviction-runs-millis: 59000
+    # 空闲连接最小可回收时间（590 秒）
+    min-evictable-idle-time-millis: 590000
+    # 探活 SQL
+    validation-query: SELECT 1
+    # 空闲时定时检测有效性
+    test-while-idle: true
+    # 借出时不校验（避免每次拿连接多发一次 SELECT 1）
+    test-on-borrow: false
+    # 归还时不校验
+    test-on-return: false
+    # 关闭 Druid 的 PreparedStatement 缓存（MySQL 通常不开启）
+    poolPreparedStatements: false
+    # DB 闪断恢复后自动重连，严禁设为 true 导致假死
+    break-after-acquire-failure: false
+    druid:
+      filter:
+        # SQL 统计监控插件
+        stat:
+          enabled: true
+          # 开启慢 SQL 日志打印
+          log-slow-sql: true
+          # 慢 SQL 判定阈值（毫秒），超过 3 秒会打印日志
+          slow-sql-millis: 3000
+        # SQL 防火墙（防御常见 SQL 注入和高危语句）
+        wall:
+          enabled: true
+          db-type: mysql
+      # /druid/* 网页监控控制台（测试环境开启，方便排查 SQL 与连接池状态）
+      stat-view-servlet:
+        enabled: true
+        url-pattern: /druid/*
+        # 允许重置监控统计数据
+        reset-enable: true
+        login-username: ${druid_admin_user:admin}
+        login-password: ${druid_admin_password:123456}
+        # 留空允许所有 IP 访问（仅限测试环境内网）
+        allow:
+rules:
+  sharding:
+    # 未配置分片规则的表默认路由到 master 数据源
+    default-data-source-name: master
+    sharding-algorithms:
+      # 按哈希取模分 10 片的内置算法
+      hashmod10-algorithm:
+        type: HASH_MOD
+        props:
+          sharding-count: '10'
+      # 自定义后缀分片算法（需实现 ShardingSphere 5.x 的 StandardShardingAlgorithm）
+      suffix-sharding-algorithm:
+        type: CLASS_BASED
+        props:
+          strategy: standard
+          algorithmClassName: com.ddf.boot.common.sharding.config.SuffixFieldShardingAlgorithm

@@ -16,11 +16,13 @@
     <result column="browser" jdbcType="VARCHAR" property="browser" />
     <result column="exception_detail" jdbcType="LONGVARCHAR" property="exceptionDetail" />
     <result column="create_time" jdbcType="BIGINT" property="createTime" />
+    <result column="month" jdbcType="INTEGER" property="month" />
+    <result column="day" jdbcType="INTEGER" property="day" />
   </resultMap>
   <sql id="Base_Column_List">
     <!--@mbg.generated-->
     log_id, description, log_type, `method`, params, request_ip, `time`, username, address, 
-    browser, exception_detail, create_time
+    browser, exception_detail, create_time, `month`, `day`
   </sql>
   <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
     <!--@mbg.generated-->
@@ -39,11 +41,13 @@
     insert into sys_log (description, log_type, `method`, 
       params, request_ip, `time`, 
       username, address, browser, 
-      exception_detail, create_time)
+      exception_detail, create_time, `month`, 
+      `day`)
     values (#{description,jdbcType=VARCHAR}, #{logType,jdbcType=VARCHAR}, #{method,jdbcType=VARCHAR}, 
       #{params,jdbcType=LONGVARCHAR}, #{requestIp,jdbcType=VARCHAR}, #{time,jdbcType=BIGINT}, 
       #{username,jdbcType=VARCHAR}, #{address,jdbcType=VARCHAR}, #{browser,jdbcType=VARCHAR}, 
-      #{exceptionDetail,jdbcType=LONGVARCHAR}, #{createTime,jdbcType=BIGINT})
+      #{exceptionDetail,jdbcType=LONGVARCHAR}, #{createTime,jdbcType=BIGINT}, #{month,jdbcType=INTEGER}, 
+      #{day,jdbcType=INTEGER})
   </insert>
   <insert id="insertSelective" keyColumn="log_id" keyProperty="logId" parameterType="com.ddf.boot.capableadmin.model.entity.SysLog" useGeneratedKeys="true">
     <!--@mbg.generated-->
@@ -82,6 +86,12 @@
       <if test="createTime != null">
         create_time,
       </if>
+      <if test="month != null">
+        `month`,
+      </if>
+      <if test="day != null">
+        `day`,
+      </if>
     </trim>
     <trim prefix="values (" suffix=")" suffixOverrides=",">
       <if test="description != null">
@@ -116,6 +126,12 @@
       </if>
       <if test="createTime != null">
         #{createTime,jdbcType=BIGINT},
+      </if>
+      <if test="month != null">
+        #{month,jdbcType=INTEGER},
+      </if>
+      <if test="day != null">
+        #{day,jdbcType=INTEGER},
       </if>
     </trim>
   </insert>
@@ -156,6 +172,12 @@
       <if test="createTime != null">
         create_time = #{createTime,jdbcType=BIGINT},
       </if>
+      <if test="month != null">
+        `month` = #{month,jdbcType=INTEGER},
+      </if>
+      <if test="day != null">
+        `day` = #{day,jdbcType=INTEGER},
+      </if>
     </set>
     where log_id = #{logId,jdbcType=BIGINT}
   </update>
@@ -172,7 +194,9 @@
       address = #{address,jdbcType=VARCHAR},
       browser = #{browser,jdbcType=VARCHAR},
       exception_detail = #{exceptionDetail,jdbcType=LONGVARCHAR},
-      create_time = #{createTime,jdbcType=BIGINT}
+      create_time = #{createTime,jdbcType=BIGINT},
+      `month` = #{month,jdbcType=INTEGER},
+      `day` = #{day,jdbcType=INTEGER}
     where log_id = #{logId,jdbcType=BIGINT}
   </update>
 </mapper>

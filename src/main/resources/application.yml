@@ -1,4 +1,9 @@
 spring:
+  datasource:
+    # 固定使用 ShardingSphere 提供的驱动
+    driver-class-name: org.apache.shardingsphere.driver.ShardingSphereDriver
+    # 指向独立的分片配置文件（classpath: 或 absolutepath: 文件路径）
+    url: jdbc:shardingsphere:classpath:sharding.yaml
   profiles:
     active: dev
   cloud:
@@ -29,7 +34,8 @@ spring:
   config:
     import:
       - nacos:common-server.yaml?group=COMMON_GROUP
-      - nacos:common-datasource.yaml?group=COMMON_GROUP
+#      - nacos:common-datasource.yaml?group=COMMON_GROUP
+      - nacos:common-sharding-sphere-import.yaml?group=COMMON_GROUP
       - nacos:common-mybatis.yaml?group=COMMON_GROUP
       - nacos:common-redis.yaml?group=COMMON_GROUP
       - nacos:common-s3.yaml?group=COMMON_GROUP
@@ -38,6 +44,8 @@ spring:
       - nacos:common-sa-token.yaml?group=COMMON_GROUP
       - nacos:common-mail.yaml?group=COMMON_GROUP
       - nacos:capable-admin-service.yaml
+      - nacos:capable-alarm.yaml
+      - nacos:capable-sharding.yaml
 customizer:
   governance:
     observability:

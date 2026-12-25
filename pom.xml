@@ -117,6 +117,11 @@
 			<artifactId>ddf-common-s3</artifactId>
 		</dependency>
 
+		<dependency>
+			<groupId>io.github.dongfangding</groupId>
+			<artifactId>ddf-common-sharding</artifactId>
+		</dependency>
+
 		<!-- https://mvnrepository.com/artifact/net.dreamlu/mica-ip2region -->
 		<dependency>
 			<groupId>net.dreamlu</groupId>
