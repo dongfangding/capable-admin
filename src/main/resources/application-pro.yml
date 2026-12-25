@@ -1,0 +1,6 @@
+spring:
+  cloud:
+    nacos:
+      config:
+        namespace: pro
+        group: CAPABLE-ADMIN_GROUP

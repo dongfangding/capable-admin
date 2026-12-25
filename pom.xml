@@ -12,7 +12,15 @@
 	<properties>
 		<maven.compiler.source>17</maven.compiler.source>
 		<maven.compiler.target>17</maven.compiler.target>
+		<!-- 本机 JVM 默认 file.encoding=GBK，显式声明 UTF-8，
+			 避免编译中文源码时报「不可映射字符」以及本地构建出乱码字符串 -->
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<!-- 报告（含 surefire 报告）输出编码，同样固定为 UTF-8，
+			 否则报告里的中文断言在 GBK 终端上显示为乱码 -->
+		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 		<ddf-common.version>boot3.5.16-2026.2-SNAPSHOT</ddf-common.version>
+		<!-- spring cloud alibaba版本，核心只是为了用nacos -->
+		<sca.version>2025.0.0.0</sca.version>
 	</properties>
 
 	<dependencyManagement>
@@ -34,6 +42,13 @@
 				<version>${ddf-common.version}</version>
 				<type>pom</type>
 				<scope>import</scope>
+			</dependency>
+
+
+			<dependency>
+				<groupId>com.alibaba.cloud</groupId>
+				<artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
+				<version>${sca.version}</version>
 			</dependency>
 		</dependencies>
 	</dependencyManagement>
@@ -70,6 +85,12 @@
 		<dependency>
 			<groupId>io.github.dongfangding</groupId>
 			<artifactId>ddf-common-redis</artifactId>
+		</dependency>
+
+		<!-- Lark 机器人告警（登录通知）；版本由 ddf-common-dependency BOM 管理 -->
+		<dependency>
+			<groupId>io.github.dongfangding</groupId>
+			<artifactId>ddf-common-alarm</artifactId>
 		</dependency>
 
 
@@ -114,6 +135,11 @@
 			<artifactId>opentelemetry-api</artifactId>
 			<version>1.59.0</version>
 			<scope>compile</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>com.alibaba.cloud</groupId>
+			<artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
 		</dependency>
 	</dependencies>
 
